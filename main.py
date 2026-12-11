@@ -13,16 +13,18 @@ ENTRY = (
 )
 
 
+def write_entry(directory: str) -> None:
+    os.makedirs(directory, exist_ok=True)
+    with open(os.path.join(directory, "entry.txt"), "w", encoding="utf-8") as fh:
+        fh.write(ENTRY)
+
+
 def main() -> None:
     assert 1 <= len(ENTRY) <= 160 and "\n" not in ENTRY
     try:
-        os.makedirs("/output", exist_ok=True)
-        with open("/output/entry.txt", "w", encoding="utf-8") as fh:
-            fh.write(ENTRY)
+        write_entry("/output")
     except OSError:
-        os.makedirs("output", exist_ok=True)
-        with open("output/entry.txt", "w", encoding="utf-8") as fh:
-            fh.write(ENTRY)
+        write_entry("output")
 
 
 if __name__ == "__main__":
